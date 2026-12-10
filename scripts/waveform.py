@@ -32,7 +32,7 @@ def render(totals, color):
     mid = HEIGHT / 2
     bars = []
     for i, n in enumerate(totals):
-        # sqrt keeps one busy week from flattening the rest; empty weeks stay a thin line, like silence.
+        # sqrt keeps one busy week from flattening the rest, and empty weeks stay a thin line, like silence.
         half = max(HALF_MIN, HALF_MAX * math.sqrt(n / top))
         x = i * PITCH + (PITCH - BAR) / 2
         bars.append(
