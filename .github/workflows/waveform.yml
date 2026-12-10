@@ -1,7 +1,7 @@
-name: GitHub-Profile-3D-Contrib
+name: Contribution waveform
 
 on:
-  schedule: # 03:00 Amsterdam (CEST) == 01:00 UTC
+  schedule: # 01:00 UTC daily
     - cron: "0 1 * * *"
   workflow_dispatch:
 
@@ -11,10 +11,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: generate-github-profile-3d-contrib
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+      - run: python3 scripts/waveform.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
@@ -22,7 +21,7 @@ jobs:
         run: |
           git config user.name "Coflazo"
           git config user.email "240087040+Coflazo@users.noreply.github.com"
-          git add -A .
-          if git commit -m "chore: update 3D contribution calendar"; then
+          git add waveform
+          if git commit -m "chore: update contribution waveform"; then
             git push
           fi
