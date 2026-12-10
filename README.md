@@ -20,7 +20,7 @@ Recent work: a free trainer for the Optiver online assessment, a camera-roll cle
 
 ### In development
 
-**turkish-sa-asr** (private until release): Turkish speech recognition that also says who spoke. The bar is the best published Turkish score, 4.71% WER on FLEURS-tr from a closed API; the best open model scores 5.77% in the project's own harness. So far: 966.5 hours of training speech checked against every test set, 1,519.8 hours of parliament audio aligned to the official record, six open models scored on four sealed test sets.
+**turkish-sa-asr** (code private until release): Turkish speech recognition. Two whisper-large-v3 fine-tunes on Hugging Face, [Kashgari](https://huggingface.co/turkish-sa-asr/kashgari-large-v1.0) for research and [Bitig](https://huggingface.co/turkish-sa-asr/bitig-large-v1.0) under Apache-2.0. Kashgari scores 4.53% WER on FLEURS-tr test against 6.05% for whisper-large-v3, ahead of all nine open models I tested and Speechmatics. First and third of 33 systems on TurkASR-Bench; on COSMOS's real phone calls Kashgari is the top open model. Trained in three weeks on free Kaggle GPUs and TPUs; 600+ downloads as of early December 2026.
 
 ### Competitions
 
